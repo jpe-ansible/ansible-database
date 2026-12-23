@@ -16,7 +16,9 @@
         that:
           - groups.postgres_group | sort == ['postgres-apps', 'postgres-b']
           - groups.postgres_ai_group == ['postgres-ai-1']
-          - groups.lxc_containers | length == 3
+          - groups.qdrant_group == ['qdrant-a']
+          - groups.lxc_containers | length == 4
+          - hostvars['qdrant-a'].qdrant_docker_jwt_rbac_enabled
           - hostvars['postgres-b'].postgres_primary_host == 'postgres-apps'
           - hostvars['postgres-ai-1'].postgres_primary_host == 'postgres-ai-1'
 

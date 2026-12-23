@@ -5,7 +5,7 @@
 - name: Configure the baseline of our guests
   ansible.builtin.import_playbook: jacobpevans.platform.baseline
   vars:
-    baseline_hosts: postgres_group:postgres_ai_group
+    baseline_hosts: postgres_group:postgres_ai_group:qdrant_group
 
 - name: Read the PostgreSQL secrets
   hosts: postgres_group:postgres_ai_group
@@ -45,3 +45,29 @@
     - database
   roles:
     - role: jacobpevans.platform.postgres
+
+- name: Configure Qdrant
+  hosts: qdrant_group
+  become: true
+  gather_facts: true
+  tags:
+    - qdrant_docker
+    - vectordb
+  vars:
+    qdrant_ports: "{{ hostvars['localhost'].tofu_data.constants.vector_db_ports }}"
+    qdrant_docker_http_port: "{{ qdrant_ports.qdrant_http }}"
+    qdrant_docker_grpc_port: "{{ qdrant_ports.qdrant_grpc }}"
+  pre_tasks:
+    - name: Read the secret from OpenBao
+      ansible.builtin.include_role:
+        name: dryvist.homelab.openbao_secrets
+      vars:
+        openbao_secrets_fail_when_unavailable: true
+        openbao_secrets_domains: "{{ qdrant_secret_domains }}"
+
+    - name: Give the secret to the role
+      ansible.builtin.set_fact:
+        bao_local_llm_secrets: "{{ hostvars['localhost'].openbao_secrets_by_domain['local-llm'] | default({}) }}"
+      no_log: true
+  roles:
+    - role: jacobpevans.qdrant.qdrant_docker

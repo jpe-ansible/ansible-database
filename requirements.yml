@@ -9,12 +9,17 @@ collections:
   # The postgres role and the guest baseline.
   - name: https://github.com/jpe-ansible/ansible-collection-platform.git
     type: git
-    version: v0.6.0
+    version: v0
+
+  # The qdrant_docker role.
+  - name: https://github.com/jpe-ansible/ansible-collection-qdrant.git
+    type: git
+    version: v0
 
   # Three roles of the guest baseline.
   - name: https://github.com/jpe-ansible/ansible-collection-observability.git
     type: git
-    version: v0.2.0
+    version: v0
 
   # Shared inventory resolution uses S3 and secret-store lookups.
   - name: amazon.aws
