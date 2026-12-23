@@ -7,6 +7,7 @@ Deploys PostgreSQL and the vector store. This repository holds the playbooks, a 
 | App | Role | Tag |
 | --- | --- | --- |
 | Guest baseline | playbook `jacobpevans.platform.baseline` | `baseline` |
+| Qdrant | `jacobpevans.qdrant.qdrant_docker` | `qdrant_docker` |
 | PostgreSQL, two clusters | `jacobpevans.platform.postgres` | `postgres`; the second cluster alone: `postgres_ai` |
 
 ## Layout
@@ -26,11 +27,13 @@ nix develop --command ansible-galaxy collection install -r requirements.yml -p .
 
 ## Usage
 
-Semaphore runs this repository with the template `database-postgres`. For a dry run, start the template with `--check --diff`.
+Semaphore runs this repository with the templates `database-postgres` and `database-qdrant`. For a dry run, start a template with `--check --diff`.
 
 A run reads these environment variables:
 
 - `BAO_ADDR`, `BAO_CACERT`, `BAO_TOKEN`
+- `CONVERGE_ROLE_ID` and `CONVERGE_SECRET_ID`: Qdrant's token publishing
+- `OPENBAO_APPROLE_LOCAL_LLM_ROLE_ID` and `_SECRET_ID`
 - `OPENBAO_APPROLE_APPS_ROLE_ID` and `_SECRET_ID`, `OPENBAO_APPROLE_SEMAPHORE_ROLE_ID` and `_SECRET_ID`
 - `NETWORK_CIDR_AI`, `NETWORK_CIDR_APPS`, `NETWORK_CIDR_DATA`, `NETWORK_CIDR_SIEM`
 - `POSTGRES_APPS_PRIMARY_HOST`, only for a failover
