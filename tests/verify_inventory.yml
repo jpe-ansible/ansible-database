@@ -1,0 +1,46 @@
+---
+# The loader gives each play its hosts, and a run without secrets stops.
+#
+# Run (CI does): TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" \
+#   ansible-playbook tests/verify_inventory.yml
+
+- name: Load the sample inventory
+  ansible.builtin.import_playbook: ../inventory/load_tofu.yml
+
+- name: Verify the hosts of each cluster
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Require the tagged containers and one primary per cluster
+      ansible.builtin.assert:
+        that:
+          - groups.postgres_group | sort == ['postgres-apps', 'postgres-b']
+          - groups.postgres_ai_group == ['postgres-ai-1']
+          - groups.lxc_containers | length == 3
+          - hostvars['postgres-b'].postgres_primary_host == 'postgres-apps'
+          - hostvars['postgres-ai-1'].postgres_primary_host == 'postgres-ai-1'
+
+- name: Verify the secrets step
+  hosts: postgres_group
+  gather_facts: false
+  vars:
+    postgres_database_consumers:
+      - name: sample
+        cluster: postgres-apps
+        password_secret: { service: postgres, instance: sample, access: rw, kind: password }
+  tasks:
+    - name: Load the secrets without a secret store
+      block:
+        - name: Run the secrets step
+          ansible.builtin.include_tasks: ../playbooks/tasks/postgres_secrets.yml
+      rescue:
+        - name: Record that the run stopped
+          ansible.builtin.set_fact:
+            stopped_without_password: true
+
+    - name: Require the stop and the domain name of the inventory
+      ansible.builtin.assert:
+        that:
+          - stopped_without_password | default(false)
+          - tofu_data.domain == 'example.test'
+          - bao_db_consumer_secrets == {}

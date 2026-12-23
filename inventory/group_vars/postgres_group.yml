@@ -1,21 +1,7 @@
 ---
-# Shared native PostgreSQL (issue #138) — backs Nautobot now, Vikunja/EspoCRM
-# later. Secrets resolve from OpenBao (apps domain), with no env fallback; the
-# listener is narrowed to the guest's live data-VLAN address.
+# The cluster that most apps share. Every password comes from OpenBao.
 
-# listen_addresses is intentionally NOT overridden here — see the role
-# default (roles/postgres/defaults/main.yml) for why this cluster listens on
-# the wildcard instead of the guest's discovered address.
-
-# Which member of this cluster is the streaming primary. The scoped apps-tier
-# authority in group_vars/all.yml is shared with every client, so a normal
-# converge cannot point the applications at a different member than the
-# replication role declares primary.
-#
-# That was the live state until 2026-07-29: postgres-apps was a streaming
-# primary with an active `standby_postgres` slot feeding the `postgres` guest,
-# and none of it was expressed in IaC. A converge or a rebuild would have
-# produced two primaries.
+# The primary is the member that all clients use, so both always agree.
 postgres_primary_host: "{{ postgres_apps_primary_host }}"
 
 # Identifier used to select this cluster's consumers from the contracts catalog.
@@ -35,7 +21,7 @@ postgres_extension_package_versions:
   vector: "0.8*"
 
 # Databases on this shared cluster. Each password comes from OpenBao
-# (secret/apps/<app>) and is mandatory; each client_cidr is the app LXC's
+# and is mandatory; each client_cidr is the app LXC's
 # subnet sourced from the runtime secret store (NETWORK_CIDR_APPS) — the only
 # place a CIDR literal is legitimate (pg_hba cannot take an FQDN) and even then
 # it is env-derived, not hard-coded.
@@ -122,9 +108,7 @@ postgres_readonly_logins:
 # to replay when its max_connections is below the primary's.
 postgres_max_connections: 200
 
-# Restart the database cluster automatically after a failure. The unit name is
-# fixed to the 18 cluster: this play can run without the postgres role's version
-# fact, and a major-version upgrade is a controlled change that edits this entry.
+# Restart the database after a failure. A new major version changes this name.
 systemd_restart_policy_services:
   - postgresql@18-main
 

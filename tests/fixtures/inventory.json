@@ -1,0 +1,11 @@
+{
+  "domain": "example.test",
+  "nodes": { "node-a": { "role": "node-a" } },
+  "constants": { "service_ports": {}, "syslog_ports": {} },
+  "containers": {
+    "postgres-apps": { "vmid": 101, "node": "node-a", "ip": "192.0.2.11", "tags": ["postgres", "database"] },
+    "postgres-b": { "vmid": 102, "node": "node-a", "ip": "192.0.2.12", "tags": ["postgres", "database"] },
+    "postgres-ai-1": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": ["postgres_ai"] },
+    "unrelated": { "vmid": 104, "node": "node-a", "ip": "192.0.2.14", "tags": ["database"] }
+  }
+}

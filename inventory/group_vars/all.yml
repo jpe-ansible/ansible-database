@@ -1,0 +1,40 @@
+---
+# The member of the shared cluster that takes writes. Its clients in other
+# repositories read the same environment variable, so a failover changes one value.
+postgres_apps_primary_host: >-
+  {{ lookup('env', 'POSTGRES_APPS_PRIMARY_HOST') | default('postgres-apps', true) }}
+
+# Databases that apps declare in their published inventories. Each cluster
+# keeps the entries that name it.
+postgres_database_consumers: "{{ hostvars['localhost'].inventory_resolve_database_consumers | default([]) }}"
+
+# What the two clusters read from OpenBao. The login of an entry comes from
+# OPENBAO_APPROLE_<NAME>_ROLE_ID and _SECRET_ID, or of credential_domain if set.
+postgres_secret_domains:
+  - name: apps
+    paths:
+      - apps/postgres
+      - apps/hindsight
+      - apps/llm-router
+      - apps/nautobot
+      - apps/vikunja
+      - apps/zammad
+      - apps/tracker-metrics
+      - apps/n8n
+      - apps/hatchet
+      - apps/immich
+      - path: apps/homebox
+        optional: true
+  # Backup repository in our own object store.
+  - name: postgres_backup_s3
+    credential_domain: apps
+    paths:
+      - path: rustfs/dryvist-homelab-pgbackrest/rw
+        optional: true
+  # Encrypted copy of the backups off site.
+  - name: postgres_backup_b2
+    credential_domain: apps
+    paths:
+      - mount: secrets-external
+        path: backblaze/jpe-homelab-database-backups/rw
+        optional: true
