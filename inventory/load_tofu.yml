@@ -1,0 +1,31 @@
+---
+# Loads the published infrastructure inventory and adds the containers this
+# repository works with. Managed hosts never live in the static inventory.
+- name: Load infrastructure inventory
+  hosts: localhost
+  become: false
+  gather_facts: false
+  tags: always
+  vars:
+    ansible_become: false
+    ansible_python_interpreter: auto_silent
+  tasks:
+    - name: Resolve the published inventory
+      ansible.builtin.include_role:
+        name: dryvist.homelab.inventory_resolve
+      vars:
+        inventory_resolve_required_keys: [constants, containers, nodes, domain]
+        # Apps declare their databases in inventories of their own. A run on a
+        # local inventory file reads nothing from the store.
+        inventory_resolve_ingress_sources: >-
+          {{ [] if lookup("ansible.builtin.env", "TOFU_INVENTORY_PATH") | length > 0
+             else [{"s3_uri": "s3://iac-inventory/apps/biz/docker/inventory.json"}] }}
+
+    - name: Add the containers this repository works with
+      ansible.builtin.include_role:
+        name: dryvist.homelab.inventory_resolve
+        tasks_from: add_containers
+      vars:
+        inventory_resolve_container_groups:
+          postgres_group: [postgres]
+          postgres_ai_group: [postgres_ai]
