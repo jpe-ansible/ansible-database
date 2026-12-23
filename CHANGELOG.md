@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/jpe-ansible/ansible-database/compare/v0.1.0...v0.2.0) (2026-12-23)
+
+
+### Features
+
+* **qdrant:** deploy Qdrant from this repository ([#3](https://github.com/jpe-ansible/ansible-database/issues/3)) ([4a6047a](https://github.com/jpe-ansible/ansible-database/commit/4a6047aaafb0c1e4817ae1bb803a929c537c1f64))
+
 ## 0.1.0 (2026-12-23)
 
 
