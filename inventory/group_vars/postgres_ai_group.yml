@@ -39,6 +39,10 @@ postgres_database_consumer_cluster: postgres-ai
 # package never follows PGDG's newest major on its own.
 postgres_version: "18"
 
+# The pgvector line that every member runs. A new line is a planned migration too.
+postgres_extension_package_versions:
+  vector: "1.0*"
+
 # Nightly pg_dump slots inside the 06:00-07:00 UTC maintenance window, clear of
 # the shared cluster's 06:20 slot: the primary at 06:15, the standby at 06:27.
 postgres_backup_on_calendar: "*-*-* 06:{{ '15' if postgres_role == 'primary' else '27' }}:00 UTC"
