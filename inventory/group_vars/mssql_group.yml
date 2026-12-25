@@ -1,0 +1,11 @@
+---
+# The parts of the password's name in OpenBao. The path and the field name come from them.
+mssql_password_leaf:
+  service: mssql
+  instance: main
+  access: rw
+
+mssql_docker_sa_password: >-
+  {{ bao_mssql_secrets[mssql_password_leaf | combine({'kind': 'PASSWORD'})
+                       | dryvist.homelab.secret_path('field')]
+     | default(undef(), true) | mandatory('the SQL Server password is not seeded') }}

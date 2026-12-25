@@ -17,7 +17,8 @@
           - groups.postgres_group | sort == ['postgres-apps', 'postgres-b']
           - groups.postgres_ai_group == ['postgres-ai-1']
           - groups.qdrant_group == ['qdrant-a']
-          - groups.lxc_containers | length == 4
+          - groups.lxc_containers | length == 5
+          - groups.mssql_group | difference(groups.postgres_group) == ['mssql-a']
           - hostvars['qdrant-a'].qdrant_docker_jwt_rbac_enabled
           - hostvars['postgres-b'].postgres_primary_host == 'postgres-apps'
           - hostvars['postgres-ai-1'].postgres_primary_host == 'postgres-ai-1'
@@ -46,3 +47,13 @@
           - stopped_without_password | default(false)
           - tofu_data.domain == 'example.test'
           - bao_db_consumer_secrets == {}
+
+- name: Verify the SQL Server password
+  hosts: mssql_group:!postgres_group
+  gather_facts: false
+  vars:
+    bao_mssql_secrets: { MSSQL_MAIN_RW_PASSWORD: sample }
+  tasks:
+    - name: Require the value of the field that the parts name
+      ansible.builtin.assert:
+        that: mssql_docker_sa_password == 'sample'

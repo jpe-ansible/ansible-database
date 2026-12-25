@@ -11,6 +11,11 @@ collections:
     type: git
     version: v0
 
+  # The mssql_docker role.
+  - name: https://github.com/jpe-ansible/ansible-collection-apps.git
+    type: git
+    version: v0
+
   # The qdrant_docker role.
   - name: https://github.com/jpe-ansible/ansible-collection-qdrant.git
     type: git
