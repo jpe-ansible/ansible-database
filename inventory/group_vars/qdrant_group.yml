@@ -12,3 +12,14 @@ qdrant_secret_domains:
 # The container logs through journald under this name.
 syslog_forwarder_program_names:
   - qdrant
+
+# What the qdrant_docker role needs from this environment.
+qdrant_docker_bao_addr: >-
+  {{ hostvars['localhost'].openbao_secrets_active_addr | default('', true)
+     or lookup('env', 'BAO_ADDR') }}
+qdrant_docker_bao_role_id: >-
+  {{ lookup('env', 'CONVERGE_ROLE_ID')
+     | default(lookup('env', 'OPENBAO_APPROLE_ANSIBLE_ROLE_ID'), true) }}
+qdrant_docker_bao_secret_id: >-
+  {{ lookup('env', 'CONVERGE_SECRET_ID')
+     | default(lookup('env', 'OPENBAO_APPROLE_ANSIBLE_SECRET_ID'), true) }}
