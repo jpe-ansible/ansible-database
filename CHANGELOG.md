@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/jpe-ansible/ansible-database/compare/v0.3.0...v0.3.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **postgres:** pin the major of the AI cluster ([#9](https://github.com/jpe-ansible/ansible-database/issues/9)) ([097ded1](https://github.com/jpe-ansible/ansible-database/commit/097ded1e8f1f1d93b26c7591167d3e530f123367))
+
 ## [0.3.0](https://github.com/jpe-ansible/ansible-database/compare/v0.2.0...v0.3.0) (2026-12-25)
 
 
