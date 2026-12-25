@@ -57,3 +57,21 @@
     - name: Require the value of the field that the parts name
       ansible.builtin.assert:
         that: mssql_docker_sa_password == 'sample'
+
+- name: Verify the nightly dumps of the AI cluster
+  hosts: postgres_ai_group
+  gather_facts: false
+  tasks:
+    - name: Render the start for each role
+      ansible.builtin.set_fact:
+        dump_starts: "{{ dump_starts | default([]) + [postgres_backup_on_calendar] }}"
+      vars:
+        postgres_role: "{{ item }}"
+      loop: [primary, standby]
+
+    - name: Require two starts in the maintenance hour, apart from the shared cluster at minute 20
+      ansible.builtin.assert:
+        that:
+          - dump_starts | unique | length == 2
+          - dump_starts | select('match', '^[*]-[*]-[*] 06:(?!20)[0-5][0-9]:00 UTC$') | length == 2
+          - postgres_standby_max_streaming_delay == '30min'
