@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/jpe-ansible/ansible-database/compare/v0.3.1...v0.3.2) (2026-12-25)
+
+
+### Bug Fixes
+
+* **postgres:** pin the pgvector line of the AI cluster ([#11](https://github.com/jpe-ansible/ansible-database/issues/11)) ([ff7655b](https://github.com/jpe-ansible/ansible-database/commit/ff7655bd9cd9fc77e0e3bd4e3f9f033d365e20ea))
+
 ## [0.3.1](https://github.com/jpe-ansible/ansible-database/compare/v0.3.0...v0.3.1) (2026-12-25)
 
 
