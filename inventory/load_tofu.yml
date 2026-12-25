@@ -30,3 +30,4 @@
           postgres_group: [postgres]
           postgres_ai_group: [postgres_ai]
           qdrant_group: [vectordb]
+          mssql_group: [database]

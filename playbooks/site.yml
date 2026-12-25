@@ -5,7 +5,7 @@
 - name: Configure the baseline of our guests
   ansible.builtin.import_playbook: jacobpevans.platform.baseline
   vars:
-    baseline_hosts: postgres_group:postgres_ai_group:qdrant_group
+    baseline_hosts: postgres_group:postgres_ai_group:qdrant_group:mssql_group
 
 - name: Read the PostgreSQL secrets
   hosts: postgres_group:postgres_ai_group
@@ -71,3 +71,34 @@
       no_log: true
   roles:
     - role: jacobpevans.qdrant.qdrant_docker
+
+# A PostgreSQL guest can carry the same tag.
+- name: Configure Microsoft SQL Server
+  hosts: mssql_group:!postgres_group:!postgres_ai_group
+  become: true
+  gather_facts: false
+  tags:
+    - mssql_docker
+  pre_tasks:
+    - name: Read the secret from OpenBao
+      ansible.builtin.include_role:
+        name: dryvist.homelab.openbao_secrets
+      vars:
+        openbao_secrets_fail_when_unavailable: true
+        openbao_secrets_domains:
+          - name: mssql
+            credential_domain: apps
+            paths: ["{{ mssql_password_leaf }}"]
+
+    - name: Give the secret to the role
+      ansible.builtin.set_fact:
+        bao_mssql_secrets: "{{ hostvars['localhost'].openbao_secrets_by_domain['mssql'] | default({}) }}"
+      no_log: true
+
+    # The role's dependency changes Docker before the role reads the password.
+    - name: Stop when the password is missing
+      ansible.builtin.assert:
+        that: mssql_docker_sa_password | length > 0
+        quiet: true
+  roles:
+    - role: jacobpevans.apps.mssql_docker

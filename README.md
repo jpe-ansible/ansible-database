@@ -8,6 +8,7 @@ Deploys PostgreSQL and the vector store. This repository holds the playbooks, a 
 | --- | --- | --- |
 | Guest baseline | playbook `jacobpevans.platform.baseline` | `baseline` |
 | Qdrant | `jacobpevans.qdrant.qdrant_docker` | `qdrant_docker` |
+| Microsoft SQL Server | `jacobpevans.apps.mssql_docker` | `mssql_docker` |
 | PostgreSQL, two clusters | `jacobpevans.platform.postgres` | `postgres`; the second cluster alone: `postgres_ai` |
 
 ## Layout

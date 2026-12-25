@@ -11,6 +11,7 @@
     "postgres-b": { "vmid": 102, "node": "node-a", "ip": "192.0.2.12", "tags": ["postgres", "database"] },
     "postgres-ai-1": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": ["postgres_ai"] },
     "qdrant-a": { "vmid": 105, "node": "node-a", "ip": "192.0.2.15", "tags": ["vectordb", "docker"] },
-    "unrelated": { "vmid": 104, "node": "node-a", "ip": "192.0.2.14", "tags": ["database"] }
+    "mssql-a": { "vmid": 106, "node": "node-a", "ip": "192.0.2.16", "tags": ["database"] },
+    "unrelated": { "vmid": 104, "node": "node-a", "ip": "192.0.2.14", "tags": ["docker"] }
   }
 }
