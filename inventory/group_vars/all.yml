@@ -38,3 +38,28 @@ postgres_secret_domains:
       - mount: secrets-external
         path: backblaze/jpe-homelab-database-backups/rw
         optional: true
+
+# What the postgres role needs from this environment.
+postgres_primary_fqdn: >-
+  {{ lookup('env', 'POSTGRES_PRIMARY_FQDN')
+     | default(postgres_primary_host ~ '.' ~ (tofu_data.domain | default('')), true) }}
+postgres_standby_reinit: "{{ lookup('env', 'POSTGRES_STANDBY_REINIT') | default(false, true) | bool }}"
+postgres_pgbackrest_repo1_cipher_type: >-
+  {{ lookup('env', 'POSTGRES_PGBACKREST_REPO1_CIPHER_TYPE') | default('none', true) }}
+postgres_pgbackrest_repo1_cipher_pass: >-
+  {{ lookup('env', 'POSTGRES_PGBACKREST_REPO1_CIPHER_PASS') | default('', true) }}
+postgres_ha_bao_addr: "{{ lookup('env', 'BAO_ADDR') | default('', true) }}"
+postgres_ha_bao_role_id: >-
+  {{ lookup('env', 'CONVERGE_ROLE_ID')
+     | default(lookup('env', 'OPENBAO_APPROLE_ANSIBLE_ROLE_ID'), true) }}
+postgres_ha_bao_secret_id: >-
+  {{ lookup('env', 'CONVERGE_SECRET_ID')
+     | default(lookup('env', 'OPENBAO_APPROLE_ANSIBLE_SECRET_ID'), true) }}
+postgres_ha_bao_token: "{{ lookup('env', 'BAO_TOKEN') }}"
+# The network range of each area that has a consumer in the catalog.
+postgres_area_cidrs: >-
+  {%- set ranges = {} -%}
+  {%- for area in postgres_database_consumers | map(attribute='source_area') | unique -%}
+  {%- set _ = ranges.update({area: lookup('env', 'NETWORK_CIDR_' ~ (area | upper | replace('-', '_')))}) -%}
+  {%- endfor -%}
+  {{ ranges }}
