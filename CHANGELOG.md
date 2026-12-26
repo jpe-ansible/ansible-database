@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/jpe-ansible/ansible-database/compare/v0.3.2...v0.4.0) (2026-12-26)
+
+
+### Features
+
+* **inventory:** hold the values that the collection roles read from the environment ([#13](https://github.com/jpe-ansible/ansible-database/issues/13)) ([d09246e](https://github.com/jpe-ansible/ansible-database/commit/d09246ed3712139d546feff856cf9b56b1740791))
+
 ## [0.3.2](https://github.com/jpe-ansible/ansible-database/compare/v0.3.1...v0.3.2) (2026-12-25)
 
 
