@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.2](https://github.com/jpe-ansible/ansible-database/compare/v0.4.1...v0.4.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **postgres:** report the unit states of both clusters, clean-up included ([#20](https://github.com/jpe-ansible/ansible-database/issues/20)) ([c9272bb](https://github.com/jpe-ansible/ansible-database/commit/c9272bb57cce10d5df808b1b878c58b9b02cc725))
+* **renovate:** track every version pin ([#19](https://github.com/jpe-ansible/ansible-database/issues/19)) ([d5221af](https://github.com/jpe-ansible/ansible-database/commit/d5221af61a9a468a96b2793b762abad804fd07bf))
+
 ## [0.4.1](https://github.com/jpe-ansible/ansible-database/compare/v0.4.0...v0.4.1) (2026-12-27)
 
 
