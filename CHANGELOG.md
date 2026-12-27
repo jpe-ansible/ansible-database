@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/jpe-ansible/ansible-database/compare/v0.4.0...v0.4.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **postgres:** run the second cluster's backups after the shared cluster's ([#17](https://github.com/jpe-ansible/ansible-database/issues/17)) ([b96e824](https://github.com/jpe-ansible/ansible-database/commit/b96e8243273317c7f0d7b4a48d520f9a7c2254fe))
+
 ## [0.4.0](https://github.com/jpe-ansible/ansible-database/compare/v0.3.2...v0.4.0) (2026-12-26)
 
 
