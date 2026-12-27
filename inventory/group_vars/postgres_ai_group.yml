@@ -44,6 +44,7 @@ postgres_database_consumer_cluster: postgres-ai
 
 # The major every member runs. A major upgrade is a planned migration, so the
 # package never follows PGDG's newest major on its own.
+# renovate: ignore — a major upgrade is a planned migration
 postgres_version: "18"
 
 # The pgvector line that every member runs. A new line is a planned migration too.
