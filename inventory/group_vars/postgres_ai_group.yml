@@ -101,3 +101,9 @@ postgres_managed_databases:
          | default(undef(), true)
          | mandatory('LLM_ROUTER_DB_PASSWORD missing: OpenBao fetch did not supply it') }}
     client_cidr: "{{ lookup('env', 'NETWORK_CIDR_AI') | default('', true) }}"
+
+# Limit systemd unit metrics to the database cluster and pgBackRest units.
+# [.] keeps the dot literal without a backslash, which systemd ExecStart parsing would consume.
+node_exporter_extra_args:
+  - --collector.systemd
+  - '--collector.systemd.unit-include=(postgresql@.*|pgbackrest-(backup|expire).*)[.]service'
