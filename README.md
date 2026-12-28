@@ -48,5 +48,6 @@ Open a pull request against `main`. A change to a role belongs in its collection
 
 ```sh
 nix develop --command env TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" ansible-playbook tests/verify_inventory.yml
+nix develop --command ansible-lint
 nix develop --command pre-commit run --all-files
 ```
