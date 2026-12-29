@@ -14,6 +14,7 @@ Deploys PostgreSQL and the vector store. This repository holds the playbooks, a 
 ## Layout
 
 - `playbooks/site.yml`: every play of the group. One app: `--tags <tag>`.
+- `playbooks/upgrade.yml`: upgrades the packages of our guests one after another and stops at the first that fails.
 - `playbooks/tasks/postgres_secrets.yml`: reads the secrets that the clusters in the run need, and no others.
 - `inventory/`: which groups of guests belong here, and our values in `group_vars/`. The loader comes from `homelab-contracts`.
 - `requirements.yml`: the collections and their versions.
