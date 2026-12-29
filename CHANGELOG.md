@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/jpe-ansible/ansible-database/compare/v0.4.2...v0.5.0) (2026-12-29)
+
+
+### Features
+
+* upgrade the packages of our guests with their own playbook ([#24](https://github.com/jpe-ansible/ansible-database/issues/24)) ([ee0110a](https://github.com/jpe-ansible/ansible-database/commit/ee0110a15317ecd0297a110018f501cf79db0f99))
+
 ## [0.4.2](https://github.com/jpe-ansible/ansible-database/compare/v0.4.1...v0.4.2) (2026-12-27)
 
 
