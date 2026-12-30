@@ -23,6 +23,17 @@
           - hostvars['postgres-b'].postgres_primary_host == 'postgres-apps'
           - hostvars['postgres-ai-1'].postgres_primary_host == 'postgres-ai-1'
 
+    - name: Require the PostgreSQL plays to gather facts in every tagged run
+      ansible.builtin.assert:
+        that:
+          - postgres_plays | length == 2
+          - postgres_plays | selectattr('tags', 'defined') | list == []
+          - postgres_plays | rejectattr('gather_facts') | list == []
+      vars:
+        postgres_plays: >-
+          {{ lookup('ansible.builtin.file', '../playbooks/site.yml') | from_yaml
+             | selectattr('name', 'match', 'Configure .*PostgreSQL') | list }}
+
 - name: Verify the secrets step
   hosts: postgres_group
   gather_facts: false

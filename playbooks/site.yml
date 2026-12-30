@@ -23,28 +23,30 @@
 # One member at a time and the leader last: a failure on a standby stops the
 # run before it reaches the member that takes writes. A new standby copies from
 # its leader, so its first run needs the leader converged before it.
+# The tags stand on the role: a tag on the play would skip the fact gathering
+# in a run that names only a tag inside the role, such as dr_restore.
 - name: Configure shared PostgreSQL
   hosts: postgres_standby:postgres_leader:&postgres_group
   become: true
   gather_facts: true
   serial: 1
-  tags:
-    - postgres
-    - database
   roles:
     - role: jacobpevans.platform.postgres
+      tags:
+        - postgres
+        - database
 
 - name: Configure ai-VLAN PostgreSQL
   hosts: postgres_standby:postgres_leader:&postgres_ai_group
   become: true
   gather_facts: true
   serial: 1
-  tags:
-    - postgres
-    - postgres_ai
-    - database
   roles:
     - role: jacobpevans.platform.postgres
+      tags:
+        - postgres
+        - postgres_ai
+        - database
 
 - name: Configure Qdrant
   hosts: qdrant_group
