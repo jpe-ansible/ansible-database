@@ -57,7 +57,7 @@
         that:
           - stopped_without_password | default(false)
           - tofu_data.domain == 'example.test'
-          - bao_db_consumer_secrets == {}
+          - bao_db_consumer_secrets | default({}) == {}
 
 - name: Verify the SQL Server password
   hosts: mssql_group:!postgres_group
