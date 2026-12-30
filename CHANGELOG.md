@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/jpe-ansible/ansible-database/compare/v0.5.0...v0.5.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** take ansible.utils from its git source ([#26](https://github.com/jpe-ansible/ansible-database/issues/26)) ([77cc7d8](https://github.com/jpe-ansible/ansible-database/commit/77cc7d827d3ef56563dc82317f49ceadc8726539))
+
 ## [0.5.0](https://github.com/jpe-ansible/ansible-database/compare/v0.4.2...v0.5.0) (2026-12-29)
 
 
