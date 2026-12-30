@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/jpe-ansible/ansible-database/compare/v0.5.1...v0.5.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ansible:** read host facts in every run ([#28](https://github.com/jpe-ansible/ansible-database/issues/28)) ([c0b85f1](https://github.com/jpe-ansible/ansible-database/commit/c0b85f106c6b5456dfbba746f039d070c7bcca25))
+
 ## [0.5.1](https://github.com/jpe-ansible/ansible-database/compare/v0.5.0...v0.5.1) (2026-12-30)
 
 
