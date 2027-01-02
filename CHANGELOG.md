@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.3](https://github.com/jpe-ansible/ansible-database/compare/v0.5.2...v0.5.3) (2027-01-02)
+
+
+### Performance Improvements
+
+* **site:** read no secrets in a baseline-only run ([#30](https://github.com/jpe-ansible/ansible-database/issues/30)) ([2553fe1](https://github.com/jpe-ansible/ansible-database/commit/2553fe1e1b9b7178bc1cbae0340e8ba8fcedc0f4))
+
 ## [0.5.2](https://github.com/jpe-ansible/ansible-database/compare/v0.5.1...v0.5.2) (2026-12-30)
 
 
