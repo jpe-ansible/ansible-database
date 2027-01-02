@@ -13,9 +13,11 @@
   tags: always
   tasks:
     - name: Load the secrets of the clusters in this run
+      when: ansible_run_tags | difference(['baseline']) | length > 0
       ansible.builtin.import_tasks: tasks/postgres_secrets.yml
 
     - name: Sort the members into standbys and leaders
+      when: ansible_run_tags | difference(['baseline']) | length > 0
       ansible.builtin.group_by:
         key: postgres_{{ 'leader' if inventory_hostname == postgres_primary_host else 'standby' }}
       changed_when: false
